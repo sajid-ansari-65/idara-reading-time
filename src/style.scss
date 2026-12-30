@@ -17,6 +17,7 @@
 	.idara-rt-icon {
 		display:     inline-flex;
 		align-items: center;
+		height:      1.4em; /* One text line, so the icon centres on the first line even when the label wraps. */
 		opacity:     0.7;
 		flex-shrink: 0;
 

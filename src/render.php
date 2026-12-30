@@ -130,10 +130,12 @@ endif;
 	<?php if ( 'none' !== $idara_rt_icon_style && $idara_rt_icon_html ) : ?>
 		<span class="idara-rt-icon" aria-hidden="true">
 			<?php
+			// Attribute keys must be lowercase: kses lowercases names before the
+			// allow-list lookup, so a 'viewBox' key never matches and gets stripped.
 			echo wp_kses(
 				$idara_rt_icon_html,
 				array(
-					'svg'      => array( 'width' => true, 'height' => true, 'viewBox' => true, 'fill' => true, 'stroke' => true, 'stroke-width' => true, 'stroke-linecap' => true, 'stroke-linejoin' => true ),
+					'svg'      => array( 'width' => true, 'height' => true, 'viewbox' => true, 'fill' => true, 'stroke' => true, 'stroke-width' => true, 'stroke-linecap' => true, 'stroke-linejoin' => true ),
 					'circle'   => array( 'cx' => true, 'cy' => true, 'r' => true ),
 					'polyline' => array( 'points' => true ),
 					'line'     => array( 'x1' => true, 'y1' => true, 'x2' => true, 'y2' => true ),

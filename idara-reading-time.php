@@ -3,8 +3,8 @@
  * Plugin Name:       Idara Reading Time
  * Plugin URI:        https://idara.studio/plugins/reading-time
  * Description:       A lightweight Gutenberg block that shows estimated reading time with optional scroll progress bar. FSE-ready, no bloat, loads only where used.
- * Version:           1.0.2
- * Requires at least: 6.4
+ * Version:           1.0.3
+ * Requires at least: 6.6
  * Requires PHP:      7.4
  * Author:            Mohammad Sajid Ansari
  * Author URI:        https://idara.studio
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'IDARA_READING_TIME_VERSION', '1.0.2' );
+define( 'IDARA_READING_TIME_VERSION', '1.0.3' );
 define( 'IDARA_READING_TIME_PATH', plugin_dir_path( __FILE__ ) );
 
 /**

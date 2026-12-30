@@ -1,9 +1,9 @@
 === Idara Reading Time ===
 Contributors:      sajidansari65
 Tags:              reading time, gutenberg block, progress bar, blog, fse
-Requires at least: 6.4
-Tested up to:      7.1
-Stable tag:        1.0.2
+Requires at least: 6.6
+Tested up to:      7.2
+Stable tag:        1.0.3
 Requires PHP:      7.4
 License:           GPLv2 or later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
@@ -102,6 +102,14 @@ https://github.com/sajid-ansari-65/idara-reading-time
 The `src/` directory contains the unminified JavaScript (ES modules, JSX) and SCSS. Run `npm install && npm run build` to compile.
 
 == Changelog ==
+
+= 1.0.3 =
+* Tested with WordPress 7.2.
+* Now requires WordPress 6.6 or later. The editor script depends on a library that WordPress added in 6.6, so on older versions the block did not load in the editor.
+* Frontend: the clock, timer and hourglass icons now scale with the text, line up with it and leave a proper gap before the label. Before, they were drawn at full 24px size and touched the text.
+* Editor: the sidebar no longer uses the Divider component, which is deprecated in WordPress 7.2 and will be removed in 7.4, or two other experimental components.
+* Editor: the selected icon in the icon picker is visible again. Before, it was drawn in white on a pale background.
+* Editor: more even spacing between the sidebar labels and their controls.
 
 = 1.0.2 =
 * Tested with WordPress 7.1.4.

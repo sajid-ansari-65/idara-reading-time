@@ -14,11 +14,38 @@ import {
 	Tooltip,
 	ToolbarGroup,
 	ToolbarButton,
-	__experimentalSpacer as Spacer,
-	__experimentalDivider as Divider,
-	__experimentalText as Text,
 } from '@wordpress/components';
 import { useSelect } from '@wordpress/data';
+
+/* ── Local layout primitives ────────────────────────────────────────────── */
+/*
+ * Stand-ins for `__experimentalSpacer`, `__experimentalDivider` and
+ * `__experimentalText`. Divider is deprecated in WordPress 7.2 and removed in
+ * 7.4; the other two are experimental and can change without notice. All
+ * three are purely presentational here, so plain elements are the safer
+ * dependency. Spacer keeps the same 4px grid, so call sites read identically.
+ */
+const Spacer = ( { marginTop = 0, marginBottom = 0, children } ) => (
+	<div style={ { marginTop: marginTop * 4, marginBottom: marginBottom * 4 } }>
+		{ children }
+	</div>
+);
+
+const Divider = () => <hr className="idara-rt-divider" />;
+
+const Text = ( { size = 13, weight, upperCase, className = '', children } ) => (
+	<span
+		className={ className }
+		style={ {
+			display: 'block',
+			fontSize: `${ size }px`,
+			fontWeight: weight,
+			textTransform: upperCase ? 'uppercase' : undefined,
+		} }
+	>
+		{ children }
+	</span>
+);
 
 /* ── Icon SVGs ──────────────────────────────────────────────────────────── */
 const ICONS = {
